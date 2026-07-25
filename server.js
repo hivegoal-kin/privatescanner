@@ -1,6 +1,7 @@
 const express = require('express');
 const axios = require('axios');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -8,7 +9,8 @@ const API_TOKEN = '52f66e8147f677a44f058067e7ffde6e6e7696a5';
 const BASE_URL = 'https://sports.bzzoiro.com/api/v2';
 
 app.use(cors());
-app.use(express.static('public'));
+const path = require('path');
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
 
 let leagueCache = {};
